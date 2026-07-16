@@ -22,7 +22,7 @@ export default function ScorePage() {
       const totalNum = parseInt(total)
       setScore(scoreNum)
       setTotalQuestions(totalNum)
-      setPercentage(Math.round((scoreNum / totalNum) * 100))
+      setPercentage(totalNum > 0 ? Math.round((scoreNum / totalNum) * 100) : 0)
     } else {
       router.push('/app')
     }
