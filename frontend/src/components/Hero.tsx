@@ -8,7 +8,7 @@ const categoryIcons = [
   { icon: BarChart3, label: 'Math', color: 'text-vibrant-blue' },
   { icon: TrendingUp, label: 'Data Analysis', color: 'text-warm-orange' },
   { icon: Code, label: 'Computer Science', color: 'text-deep-purple' },
-  { icon: Brain, label: 'Programming & AI', color: 'text-deep-purple' },
+  { icon: Brain, label: 'AI & Machine Learning', color: 'text-deep-purple' },
   { icon: Atom, label: 'Science & Engineering', color: 'text-golden-yellow' },
 ]
 
