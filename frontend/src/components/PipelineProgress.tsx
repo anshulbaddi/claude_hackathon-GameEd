@@ -11,6 +11,8 @@ interface PipelineProgressProps {
   onError?: (error: string) => void
 }
 
+const POLL_INTERVAL_MS = 2000
+
 const PROCESS_STEPS = [
   'Data Extraction',
   'Prompt Selection',
