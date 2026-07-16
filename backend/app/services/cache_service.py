@@ -56,6 +56,17 @@ class CacheService:
         
         logger.debug(f"Cache MISS for story - hash: {question_hash[:8]}...")
         return None
+
+    def clear_cache(self, question_text: str, options: list = None) -> bool:
+        """Clear cached story and blueprint for a question"""
+        question_hash = self._get_question_hash(question_text, options)
+        cleared = False
+        for data_type in ("story", "blueprint"):
+            path = self._get_cache_path(question_hash, data_type)
+            if path.exists():
+                path.unlink()
+                cleared = True
+        return cleared
     
     def get_blueprint(self, question_text: str, options: list = None) -> Optional[Dict[str, Any]]:
         """Get cached blueprint data for a question"""
