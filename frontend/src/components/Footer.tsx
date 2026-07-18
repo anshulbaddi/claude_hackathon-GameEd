@@ -58,7 +58,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-          <p>© 2025 GamED.AI Worldwide, Inc.</p>
+          <p>© 2026 GamED.AI Worldwide, Inc.</p>
           <div className="flex gap-4">
             <Link href="/terms" className="hover:text-white transition-colors">
               Terms
