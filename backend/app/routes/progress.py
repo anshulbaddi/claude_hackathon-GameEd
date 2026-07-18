@@ -65,8 +65,12 @@ async def get_progress(
                 # Progress = (step_number - 1) / total_steps * 100
                 calculated_progress = int(((processing_step.step_number - 1) / total_steps) * 100)
         
-        # Ensure progress is between 0 and 100
+        # Clamp progress to valid range
         calculated_progress = max(0, min(100, calculated_progress))
+
+        # Snap to 100 if process is marked completed regardless of step count
+        if process.status == 'completed':
+            calculated_progress = 100
         
         logger.info(f"[API] Returning status: {process.status}, progress: {calculated_progress}%, steps: {len(steps)}, visualization_id: {visualization_id}")
         
