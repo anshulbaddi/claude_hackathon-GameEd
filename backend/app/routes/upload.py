@@ -6,10 +6,11 @@ from app.repositories.question_repository import QuestionRepository
 from app.db.session import get_db
 from app.utils.logger import setup_logger
 
-# Set up logging
 logger = setup_logger("upload")
 
 router = APIRouter()
+
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
 
 @router.post("/upload")
 async def upload_file(
@@ -18,10 +19,16 @@ async def upload_file(
 ):
     """Upload and parse a document containing a question"""
     logger.info(f"File upload request received - Filename: {file.filename}, Content-Type: {file.content_type}")
-    
+
     try:
         # Read file content
         file_content = await file.read()
+
+        if len(file_content) > MAX_UPLOAD_BYTES:
+            raise HTTPException(
+                status_code=413,
+                detail=f"File too large ({len(file_content) // (1024*1024)} MB). Maximum allowed size is 10 MB."
+            )
         logger.info(f"File read successfully - Size: {len(file_content)} bytes")
         
         # Parse document
