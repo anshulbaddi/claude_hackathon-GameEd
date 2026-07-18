@@ -25,6 +25,10 @@ export class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('ErrorBoundary caught an error:', error, errorInfo)
+    // Report to error store so other components can react
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('app-error', { detail: { error: error.message } }))
+    }
   }
 
   handleReset = () => {
